@@ -1,0 +1,307 @@
+.dashboard {
+  --dashboard-ink: #17233b;
+  --dashboard-muted: #e3e8f1;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  grid-template-areas:
+    "promise protocol"
+    "stats stats";
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  padding: 8px 0 48px;
+}
+
+.promise {
+  grid-area: promise;
+}
+
+.promise h1 {
+  max-width: 16ch;
+  margin-bottom: 20px;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.03;
+}
+
+.intro {
+  max-width: 540px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.protocol {
+  grid-area: protocol;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--dashboard-ink);
+  border-radius: 16px;
+  background: var(--dashboard-ink);
+  color: white;
+}
+
+.protocolLabel {
+  margin-bottom: 10px;
+  color: #c7d2fe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.protocol h2 {
+  margin-bottom: 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(25px, 2.4vw, 32px);
+  font-weight: 500;
+}
+
+.flow {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  min-height: 70px;
+  align-items: start;
+  position: relative;
+}
+
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 31px;
+  bottom: 0;
+  left: 17px;
+  border-left: 1px solid #63708a;
+}
+
+.flowIndex {
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #818eb0;
+  border-radius: 50%;
+  background: var(--dashboard-ink);
+  color: #e0e7ff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow strong,
+.flow small {
+  display: block;
+}
+
+.flow strong {
+  margin: 2px 0 2px;
+  font-size: 16px;
+}
+
+.flow small {
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.protocolNote {
+  margin: 4px 0 0 48px;
+  padding-top: 16px;
+  border-top: 1px solid #536078;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.metricBlock {
+  grid-area: stats;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.stat {
+  min-width: 0;
+  padding: 18px 20px 20px;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--border);
+}
+
+.stat strong,
+.stat span {
+  display: block;
+}
+
+.stat strong {
+  font-size: 32px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.partial {
+  margin: 12px 0 0;
+}
+
+.work {
+  margin-top: 0;
+}
+
+.providers {
+  margin-top: 42px;
+}
+
+.provider {
+  color: inherit;
+  text-decoration: none;
+}
+
+.provider:hover h3 {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.stepsSection {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.stepsSection > h2 {
+  max-width: 24ch;
+  margin-bottom: 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.step {
+  min-width: 0;
+  padding: 22px 0 0;
+  border-top: 2px solid var(--accent);
+}
+
+.step h3 {
+  margin-bottom: 8px;
+}
+
+.step p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    gap: 28px;
+  }
+
+  .promise h1 {
+    font-size: clamp(40px, 5.5vw, 52px);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "promise"
+      "stats"
+      "protocol";
+    gap: 24px;
+    padding: 4px 0 28px;
+  }
+
+  .promise h1 {
+    max-width: 13ch;
+    font-size: clamp(40px, 11vw, 52px);
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+
+  .protocol {
+    padding: 22px;
+  }
+
+  .stat {
+    padding: 16px 12px;
+  }
+
+  .stat strong {
+    font-size: 28px;
+  }
+
+  .stat span {
+    font-size: 13px;
+  }
+
+  .providers {
+    margin-top: 32px;
+  }
+
+  .stepsSection {
+    margin-top: 40px;
+    padding-top: 24px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
