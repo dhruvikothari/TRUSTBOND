@@ -1,2 +1,26 @@
 /extra
 .DS_Store
+
+# AI Generated Files
+AGENTS.md
+/graphify-out
+/docs
+
+# Local build and dependency output
+/node_modules
+/.next
+/out
+/cache
+/coverage
+/playwright-report
+/test-results
+/broadcast
+*.tsbuildinfo
+
+# Local secrets and machine-specific config. Keep .env.example.
+.env
+.env.local
+.vercel
+
+# Local agent notes, screenshots, report tooling, and downloaded Foundry binaries
+/.scratch

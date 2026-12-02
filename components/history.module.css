@@ -1,0 +1,237 @@
+.disputeFilters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+}
+
+.disputeList,
+.activityList {
+  display: grid;
+  gap: 16px;
+}
+
+.disputeRecord {
+  display: grid;
+  gap: 18px;
+  border-top: 3px solid var(--error);
+}
+
+.recordTop,
+.activityHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.recordTop {
+  align-items: center;
+}
+
+.recordTitle {
+  margin: 0;
+  font-size: clamp(21px, 2.5vw, 28px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.recordTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.recordTitle a:hover {
+  text-decoration: underline;
+}
+
+.disputeFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.disputeFacts div,
+.eventFact,
+.actor,
+.transaction {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.disputeFacts span,
+.eventFact span,
+.actor > span,
+.transaction > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.disputeFacts strong {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.taskLink {
+  justify-self: start;
+}
+
+.activityFilters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.activityFilters button {
+  align-self: end;
+}
+
+.resultCount {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activityRecord {
+  display: grid;
+  gap: 18px;
+}
+
+.activityHeading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.activityHeading h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.eventLabel {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eventTime {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTime span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.eventDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.eventTarget {
+  display: grid;
+  gap: 12px;
+}
+
+.eventFact {
+  margin: 0;
+}
+
+.eventFact a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.actor code,
+.transaction code,
+.transaction a {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+}
+
+.actor code {
+  color: var(--ink);
+}
+
+.transaction {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.activityRecord details {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.activityRecord summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.activityRecord pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--canvas-soft);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .activityFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activityFilters label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .eventDetails {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .disputeFilters,
+  .activityFilters,
+  .disputeFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activityFilters label:first-child {
+    grid-column: auto;
+  }
+
+  .activityHeading,
+  .recordTop {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .eventTime {
+    text-align: left;
+  }
+
+  .taskLink {
+    width: 100%;
+  }
+}

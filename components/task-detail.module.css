@@ -1,0 +1,90 @@
+.workspace {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.summary {
+  padding: clamp(20px, 4vw, 40px);
+  border-top: 3px solid var(--ink);
+  background: var(--surface);
+}
+.highlights {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+}
+.highlights dt,
+.parties dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.highlights dd,
+.parties dd {
+  margin: 8px 0 0;
+}
+.highlights dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.highlights .amount {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.parties {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-bottom: 0;
+}
+.actions {
+  margin: 24px 0;
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-card);
+}
+.actions h2 { margin-bottom: 16px; }
+.actions :global(.row) { gap: 12px; }
+.recordHeading { margin: 56px 0 24px; max-width: 46rem; }
+.records {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.records > *,
+.highlights > *,
+.parties > * { min-width: 0; }
+.documents > section {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  background: transparent;
+}
+.documents > section:first-child { border-top: 2px solid var(--ink); }
+.documents h2,
+.documents h3 { margin-bottom: 12px; }
+.workspace :global(.facts) > div { gap: 16px; }
+.workspace :global(.facts) dd { overflow-wrap: anywhere; min-width: 0; }
+.workspace :global(input[type="file"]) { max-width: 100%; }
+.workspace :global(.button:has(input:focus-visible)) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  .records { grid-template-columns: minmax(0, 1fr); }
+  .highlights { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .highlights > div:first-child { grid-column: 1 / -1; }
+  .parties { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 480px) {
+  .highlights { grid-template-columns: minmax(0, 1fr); }
+  .actions :global(.row) > button { width: 100%; }
+  .workspace :global(.facts) > div { flex-wrap: wrap; }
+}
