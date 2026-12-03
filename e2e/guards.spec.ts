@@ -62,13 +62,13 @@ test("wallet changes, wrong chains and rejected signing never create a profile t
     ).selectTestChain("0xaa36a7");
   });
   await expect(
-    page.getByRole("button", { name: "Switch to Anvil local demo" }),
+    page.getByRole("button", { name: "Switch to Anvil" }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Register profile", exact: true }),
   ).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Switch to Anvil local demo" })
+    .getByRole("button", { name: "Switch to Anvil" })
     .click();
   await prepare();
   await page.evaluate(() =>

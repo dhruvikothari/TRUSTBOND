@@ -21,7 +21,7 @@ export const deployments: Record<31337 | 11155111, Deployment> = {
   31337: {
     address: deploymentAddress(process.env.NEXT_PUBLIC_ANVIL_CONTRACT_ADDRESS),
     deploymentBlock: block(process.env.NEXT_PUBLIC_ANVIL_DEPLOYMENT_BLOCK),
-    name: "Anvil local demo",
+    name: "Anvil",
     rpc: process.env.NEXT_PUBLIC_ANVIL_RPC_URL || "http://127.0.0.1:8545",
   },
   11155111: {

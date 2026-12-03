@@ -32,8 +32,7 @@ export function DataState({
           {configuredChain === 31337
             ? "NEXT_PUBLIC_ANVIL_CONTRACT_ADDRESS"
             : "NEXT_PUBLIC_SEPOLIA_CONTRACT_ADDRESS"}{" "}
-          and its deployment block in <code>.env.local</code>, then restart the
-          frontend. Start Anvil and deploy TrustBond first for a local demo.
+          and its deployment block, then restart the frontend.
         </p>
         <Link href="/about">Understand the architecture →</Link>
       </div>

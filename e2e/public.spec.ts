@@ -38,7 +38,7 @@ for (const viewport of [
       }),
     ).toBeVisible();
     await expect(
-      page.getByText("Test ETH only", { exact: false }).first(),
+      page.getByText("test network", { exact: false }).first(),
     ).toBeVisible();
     await page
       .getByRole("link", { name: "Post a task", exact: true })

@@ -91,7 +91,7 @@ export function Header() {
         </div>
       </header>
       <div className="test-banner">
-        Test ETH only · {deployment.name} · Semester project
+        {deployment.name} · test network
       </div>
     </>
   );

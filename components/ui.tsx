@@ -156,9 +156,9 @@ export function AboutContent() {
             uses compact JSON.stringify bytes in a fixed key order.
           </p>
           <p>
-            Descriptions, criteria, evidence, and files remain off-chain. Local
-            demo documents live in this browser and can disappear when storage
-            is cleared. Import and export exact document bytes to share them.
+            Descriptions, criteria, evidence, and files remain off-chain.
+            Documents saved in this browser can disappear when storage is
+            cleared. Import and export exact document bytes to share them.
           </p>
         </section>
       </div>
@@ -207,10 +207,9 @@ export function AboutContent() {
           }
         </pre>
         <p>
-          This semester MVP uses Anvil or Sepolia test ETH only. It does not
-          implement ERC-8004 and is not production-ready. It provides no
-          identity verification, permanent document hosting, or automated
-          correctness oracle.
+          TrustBond runs on the Sepolia test network. It does not implement
+          ERC-8004. It does not verify identity, permanently host documents, or
+          judge whether the work is correct.
         </p>
       </section>
     </div>

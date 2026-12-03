@@ -158,7 +158,7 @@ function ProfileForm({ provider }: { provider?: Provider }) {
         title: provider?.registered
           ? "Update provider profile"
           : "Register provider profile",
-        details: `Record your public metadata URI and exact content hash. ${form.uri ? "You must host the exported bytes at the entered URI yourself; this app does not upload them." : "The document is browser-local demo storage and is not permanently hosted."}`,
+        details: `Record your public metadata URI and exact content hash. ${form.uri ? "You must host the exported bytes at the entered URI yourself; this app does not upload them." : "The document is stored in this browser and is not permanently hosted."}`,
         functionName: provider?.registered
           ? "updateProvider"
           : "registerProvider",
