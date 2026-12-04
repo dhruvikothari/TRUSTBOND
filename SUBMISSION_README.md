@@ -19,7 +19,7 @@ Fill in every row before turning this in. These values are not stored in the rep
 
 ## Original project
 
-This repository is the TrustBond project. The course brief used to build it is `extra/TrustBond_Prompt.txt`. No separate upstream project URL was provided with the code.
+We built TrustBond as an Ethereum application for accountable paid work. A provider registers a service and locks a refundable bond. A client posts a task, sets the payment, deadline, checklist, and reviewer, and funds the payment in escrow. The provider submits a result. The client approves it or opens a dispute, and the named reviewer can split the payment and forfeit part of the bond. The contract keeps the agreement, the money, and the outcome. People decide whether the work is good.
 
 ## Nine improvements beyond the minimal submission
 
