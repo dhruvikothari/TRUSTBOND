@@ -583,7 +583,7 @@ export function TaskDetail({ id: raw }: { id: string }) {
                     <>
                       <small>
                         {history.data?.partial
-                          ? "Partial history: most recent 30,000 blocks."
+                          ? "Partial history: most recent 10,000 blocks."
                           : "Events since the configured deployment block."}
                       </small>
                       <ul className="timeline section">

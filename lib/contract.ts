@@ -178,6 +178,30 @@ export function useTask(id: bigint | undefined) {
     refetchInterval: 6000,
   });
 }
+const LOG_CHUNK = 1000n;
+const LOG_LOOKBACK = 10000n;
+function errorText(error: unknown) {
+  const parts: string[] = [];
+  let current: unknown = error;
+  for (let depth = 0; current && depth < 5; depth++) {
+    if (typeof current === "object") {
+      const record = current as {
+        message?: unknown;
+        details?: unknown;
+        shortMessage?: unknown;
+        cause?: unknown;
+      };
+      if (record.message) parts.push(String(record.message));
+      if (record.shortMessage) parts.push(String(record.shortMessage));
+      if (record.details) parts.push(String(record.details));
+      current = record.cause;
+    } else {
+      parts.push(String(current));
+      break;
+    }
+  }
+  return parts.join(" ").toLowerCase();
+}
 export function useEvents() {
   return useQuery({
     queryKey: ["trustbond", "events", configuredChain, deployment.address],
@@ -186,20 +210,29 @@ export function useEvents() {
       if (!deployment.address) throw new Error("Missing deployment.");
       const latest = await publicClient.getBlockNumber();
       const start =
-        latest > 30000n && latest - 30000n > deployment.deploymentBlock
-          ? latest - 30000n
+        latest > LOG_LOOKBACK && latest - LOG_LOOKBACK > deployment.deploymentBlock
+          ? latest - LOG_LOOKBACK
           : deployment.deploymentBlock;
       const logs = [];
-      for (let from = start; from <= latest; from += 1000n) {
-        const to = from + 999n > latest ? latest : from + 999n;
-        logs.push(
-          ...(await publicClient.getContractEvents({
-            abi: trustBondABI,
-            address: deployment.address,
-            fromBlock: from,
-            toBlock: to,
-          })),
-        );
+      let partial = start > deployment.deploymentBlock;
+      for (let from = start; from <= latest; ) {
+        const to = from + LOG_CHUNK - 1n > latest ? latest : from + LOG_CHUNK - 1n;
+        try {
+          logs.push(
+            ...(await publicClient.getContractEvents({
+              abi: trustBondABI,
+              address: deployment.address,
+              fromBlock: from,
+              toBlock: to,
+            })),
+          );
+        } catch (error) {
+          const pruned =
+            errorText(error).includes("pruned") || errorText(error).includes("4444");
+          if (!pruned || to >= latest) throw error;
+          partial = true;
+        }
+        from = to + 1n;
       }
       const timestamps = new Map<bigint, bigint>();
       await Promise.all(
@@ -227,7 +260,7 @@ export function useEvents() {
       }));
       return {
         events: events.reverse(),
-        partial: start > deployment.deploymentBlock,
+        partial,
       };
     },
     refetchInterval: 12000,

@@ -102,7 +102,7 @@ describe("bounded RPC query integration", () => {
     const logs = vi
       .spyOn(publicClient, "getContractEvents")
       .mockImplementation(async (params) =>
-        params.fromBlock === 1000n
+        params.fromBlock === 21000n
           ? ([
               {
                 eventName: "ResultSubmitted",
@@ -138,8 +138,8 @@ describe("bounded RPC query integration", () => {
       actor: address,
     });
     expect(transaction).toHaveBeenCalledExactlyOnceWith({ hash: "0x11" });
-    expect(logs).toHaveBeenCalledTimes(31);
-    expect(logs.mock.calls[0][0].fromBlock).toBe(1000n);
+    expect(logs).toHaveBeenCalledTimes(11);
+    expect(logs.mock.calls[0][0].fromBlock).toBe(21000n);
     expect(logs.mock.calls.at(-1)?.[0].toBlock).toBe(31000n);
   });
 });

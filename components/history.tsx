@@ -250,7 +250,7 @@ export function Activity() {
       <DataState loading={events.isLoading} error={events.error}>
         <p className="notice">
           {events.data?.partial
-            ? "Partial event history: the most recent 30,000 blocks."
+            ? "Partial event history: the most recent 10,000 blocks."
             : "History begins at the configured deployment block."}{" "}
           Reads use 1,000-block chunks. Task metadata/status filters cover only
           the most recent 100 tasks; missing documents are never invented.
